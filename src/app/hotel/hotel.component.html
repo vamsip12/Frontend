@@ -1,0 +1,33 @@
+<h2>Hotel Booking System</h2>
+
+<button (click)="loadMapView()">Load Map View</button>
+<p>{{ mapViewResult }}</p>
+
+<hr>
+
+<h3>Filter Hotels</h3>
+<label *ngFor="let a of amenities">
+  <input type="checkbox" (change)="toggleAmenity(a)"> {{ a }}
+</label>
+<br><br>
+<button (click)="filterHotels()">Filter</button>
+
+<ul>
+  <li *ngFor="let h of hotels">
+    {{ h.name }} - {{ h.location }}
+  </li>
+</ul>
+
+<hr>
+
+<h3>Tax Breakdown</h3>
+<input #amt type="number" placeholder="Enter amount">
+<button (click)="calculateTax(amt.value)">Calculate Tax</button>
+<p>{{ taxResult }}</p>
+
+<hr>
+
+<h3>Late Checkout</h3>
+<input type="number" [(ngModel)]="bookingId" placeholder="Booking ID">
+<input type="text" [(ngModel)]="reason" placeholder="Reason">
+<button (click)="requestLateCheckout()">Submit</button>
