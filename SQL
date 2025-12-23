@@ -1,0 +1,43 @@
+CREATE DATABASE hotel_db;
+show databases;
+USE hotel_db;
+CREATE TABLE hotel (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100),
+    city VARCHAR(50),
+    latitude DOUBLE,
+    longitude DOUBLE
+);
+CREATE TABLE amenity (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50)
+);
+CREATE TABLE hotel_amenities (
+    hotel_id BIGINT,
+    amenity_id BIGINT
+);
+
+INSERT INTO hotel (id, name, location) VALUES
+(1, 'Grand Palace', 'Hyderabad'),
+(2, 'Sea View Resort', 'Goa'),
+(3, 'City Inn', 'Bangalore');
+
+INSERT INTO amenity (id, name) VALUES
+(1, 'Wifi'),
+(2, 'Pool'),
+(3, 'Parking');
+
+
+INSERT INTO hotel_amenities (hotel_id, amenity_id) VALUES
+(1, 1), -- Grand Palace → Wifi
+(1, 3), -- Grand Palace → Parking
+(2, 1), -- Sea View → Wifi
+(2, 2), -- Sea View → Pool
+(3, 1); -- City Inn → Wifi
+
+SELECT * FROM hotel;
+SELECT * FROM amenity;
+SELECT * FROM hotel_amenities;
+
+
+
